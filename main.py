@@ -4,14 +4,14 @@ One line, 200 characters at most, in the wallet's own honest
 voice the day after payday, naming the exact bill and
 purchases that emptied it.
 
-Draft rationale: v1 (exact debit list, named person, ironic
-treat celebrating money discipline) ranked 93/2752; v2 (fold
-and loyalty-card "richest resident" mechanism) collapsed to
-1062/3436. This challenger returns to v1's proven shape with
-fresh specifics, adds a fourth exact debit (a forgotten
-auto-renewing meditation app, a second smaller irony), and
-carries wallet voice physically ("my seams strained") instead
-of v1's bare "I held".
+Draft rationale: v1 (an exact debit list, a named person, and
+an ironic treat celebrating money discipline) ranked 93/2752,
+while v2 (a fold and loyalty-card "richest resident"
+mechanism) collapsed to 1062/3436. This challenger therefore
+returns to v1's proven shape with fresh specifics, adds a
+fourth exact debit (a forgotten auto-renewing meditation app,
+a second smaller irony), and carries the wallet's voice
+physically ("my seams strained") instead of v1's bare "I held".
 
 Gate: fourteen fresh candidates were scored per criterion in
 kit order (on-subject wallet line, humour in one read,
@@ -61,6 +61,10 @@ def validate(text):
         raise ValueError("entry length is pinned at 196 characters")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    if text != text.strip():
+        raise ValueError("entry must not have surrounding whitespace")
+    if text.count("$") != 5:
+        raise ValueError("entry must name exactly five dollar amounts")
     try:
         text.encode("ascii")
     except UnicodeEncodeError as exc:
@@ -77,19 +81,20 @@ def validate(text):
 
 
 def main():
-    payload = validate(ENTRY)
+    """Write the validated entry, then read it back byte for byte."""
+    entry_bytes = validate(ENTRY)
     output_dir = os.path.dirname(OUTPUT_PATH)
     if output_dir:
         os.makedirs(output_dir, exist_ok=True)
     with open(OUTPUT_PATH, "wb") as handle:
-        handle.write(payload)
+        handle.write(entry_bytes)
     with open(OUTPUT_PATH, "rb") as handle:
-        written = handle.read()
-    if written != payload:
+        read_back_bytes = handle.read()
+    if read_back_bytes != entry_bytes:
         raise RuntimeError("read-back verification failed")
-    if written.endswith(b"\n"):
+    if read_back_bytes.endswith(b"\n"):
         raise RuntimeError("output must not end with a newline")
-    if len(written) != PINNED_LENGTH:
+    if len(read_back_bytes) != PINNED_LENGTH:
         raise RuntimeError("output byte count is not 196")
     return 0
 

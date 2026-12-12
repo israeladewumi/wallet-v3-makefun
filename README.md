@@ -6,11 +6,11 @@
 
 A make.fun bounty entry: the honest thing your wallet would
 say the day after payday, in its own voice, naming the exact
-bill and purchases that emptied it. Fourteen fresh
-candidates were scored per criterion against the two prior
-entries; this line beat both the proven debit-list entry and
-the collapsed loyalty-card entry on the dev set and again in
-a held-out reversed-order re-grade, so the swap gate passed.
+bills and purchases that emptied it. Fourteen fresh
+candidates were scored criterion by criterion against the two
+prior entries; this line beat both the proven debit-list entry
+and the collapsed loyalty-card entry on the dev set and again
+in a held-out reversed-order re-grade, so the swap gate passed.
 
 ## The line
 
@@ -26,9 +26,9 @@ a held-out reversed-order re-grade, so the swap gate passed.
 - A fourth debit, the forgotten auto-renewing meditation
   app, adds a second smaller irony and five exact amounts
   in total.
-- The voice is physical and from inside the wallet: seams
-  straining over the payday cash, not a narrator reporting
-  amounts.
+- The voice is physical and comes from inside the wallet:
+  seams straining over the payday cash, rather than a narrator
+  merely reporting amounts.
 - Weakest leg, honestly: the shape echoes the earlier
   entry, so it competes as a stronger instance of a
   recognisable shape rather than a fresh mechanism.
